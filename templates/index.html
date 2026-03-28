@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Davi França Rocha | Portfólio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+ <audio id="bg-music" loop>
+    <source src="{{ url_for('static', filename='musicadavi.mp3') }}" type="audio/mpeg">
+</audio>
+
+<div id="audio-bar" class="hidden-audio">
+    <!-- 1. Botão de Play/Pause (Agora na esquerda) -->
+    <button onclick="togglePlayPause()" id="play-pause-btn" style="background:none; border:none; color:#00ff88; cursor:pointer;">
+        <i id="play-pause-icon" class="fas fa-pause"></i>
+    </button>
+
+    <!-- 2. Botão de Mute (No meio) -->
+    <button onclick="toggleMute()" id="mute-btn">
+        <i id="mute-icon" class="fas fa-volume-up"></i>
+    </button>
+
+    <!-- 3. Barra de Volume (Na direita) -->
+    <input type="range" id="volume-control" min="0" max="1" step="0.1" value="0.5">
+
+<script>
+function togglePlayPause() {
+    const music = document.getElementById('bg-music');
+    const icon = document.getElementById('play-pause-icon');
+
+    if (music.paused) {
+        music.play();
+        icon.className = 'fas fa-pause'; // Ícone de pausa enquanto toca
+    } else {
+        music.pause();
+        icon.className = 'fas fa-play';  // Ícone de play enquanto está parado
+    }
+}
+</script>
+
+</div>
+
+    <div id="splash-screen">
+        <div class="splash-content">
+            <img src="{{ url_for('static', filename='foto-davi.jpg') }}" class="foto-entrada">
+            <h1 id="splash-text">BEM VINDO AO MEU CURRÍCULO WEB</h1>
+            
+            <button id="btn-play-music" class="btn-splash" onclick="ligarMusica()">
+                <i class="fas fa-play"></i> OUVIR MÚSICA
+            </button>
+
+            <button id="btn-entrar" class="btn-splash hidden" onclick="entrarNoSite()">
+                ENTRAR
+            </button>
+            
+            
+        </div>
+    </div>
+
+    <header>
+        <div class="logo">Programador Júnior</div>
+        <a href="https://www.instagram.com/d.franrochaa" target="_blank" class="btn-instagram">
+            <i class="fab fa-instagram"></i> Instagram
+        </a>
+        <div class="header-info">19 anos | Solteiro | Brasileiro</div>
+    </header>
+
+    <section id="hero">
+        <img src="{{ url_for('static', filename='foto-davi.jpg') }}" alt="Foto de Davi França" class="foto-perfil">
+        <h1>Davi França Rocha</h1>
+        <p>Estudante de Engenharia de Software | Especialista em Python & Dados</p>
+        <div class="location"><i class="fas fa-map-marker-alt"></i> Cachoeiro de Itapemirim - ES</div>
+        
+        <div class="actions">
+            <a href="/cursos" class="btn-cursos">
+                <i class="fas fa-certificate"></i> Cursos e Certificados
+            </a>
+        </div>
+    </section>
+
+    <div class="container">
+        <section class="card">
+            <h2><i class="fas fa-graduation-cap"></i> Formação</h2>
+            <p><strong>Engenharia de Software (Bacharelado)</strong> - Anhanguera Unopar (1º Período)</p>
+            <p><strong>Ensino Médio Completo</strong></p>
+        </section>
+
+        <section class="card">
+            <h2><i class="fas fa-code"></i> Tecnologias & Bibliotecas</h2>
+            <div class="skills">
+                <div class="skill"><strong>Python:</strong> Lógica e scripts.</div>
+                <div class="skill"><strong>Flask:</strong> Desenvolvimento Web.</div>
+                <div class="skill"><strong>Pandas:</strong> Análise de dados.</div>
+                <div class="skill"><strong>PyAutoGUI:</strong> Automação.</div>
+                <div class="skill"><strong>Bancos de Dados:</strong> Estruturação.</div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 15px; padding: 20px;">
+        <!-- Seus contatos primeiro -->
+        <p style="margin: 0;">Contato: 28 999045618 | davipcbfn@gmail.com</p> 
+
+        <!-- Botão de Voltar embaixo deles -->
+        <button onclick="voltarParaSplash()" class="btn-voltar-discreto">
+            <i class="fas fa-arrow-left"></i> Voltar
+        </button>
+    </div>
+</footer>
+
+
+  <script>
+    const music = document.getElementById('bg-music');
+    const btnPlay = document.getElementById('btn-play-music');
+    const btnEntrar = document.getElementById('btn-entrar');
+    const audioBar = document.getElementById('audio-bar');
+    const muteIcon = document.getElementById('mute-icon');
+
+    // 1. LIGA A MÚSICA E MOSTRA A BARRA NA HORA
+    function ligarMusica() {
+        music.play().then(() => {
+            console.log("Som iniciado");
+        }).catch(e => console.log("Erro som:", e));
+
+        // MOSTRA A BARRA DE VOLUME IMEDIATAMENTE
+        audioBar.classList.remove('hidden-audio');
+        audioBar.classList.add('show-audio');
+
+        // Troca os botões na tela
+        btnPlay.classList.add('hidden');
+        btnEntrar.classList.remove('hidden');
+        document.getElementById('splash-text').innerText = "MÚSICA ATIVADA! AJUSTE O VOLUME SE QUISER.";
+    }
+
+    // 2. ENTRA NO SITE (O resto já vai estar funcionando)
+   function entrarNoSite() {
+    const splash = document.getElementById('splash-screen');
+    splash.style.transition = "opacity 0.8s ease-out, transform 0.8s ease-out";
+    splash.style.opacity = '0';
+    splash.style.transform = "scale(1.1)"; // Dá um leve efeito de zoom ao sair
+    
+    setTimeout(() => {
+        splash.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }, 800);
+}
+
+    function toggleMute() {
+        music.muted = !music.muted;
+        muteIcon.className = music.muted ? 'fas fa-volume-mute' : 'fas fa-volume-up';
+    }
+
+    document.getElementById('volume-control').addEventListener('input', (e) => {
+        music.volume = e.target.value;
+    });
+
+    function voltarParaSplash() {
+    const splash = document.getElementById('splash-screen');
+    if (splash) {
+        splash.style.display = 'flex';
+        setTimeout(() => {
+            splash.style.opacity = '1';
+        }, 10);
+        // Bloqueia o scroll ao voltar para a splash
+        document.body.style.overflow = 'hidden';
+    } else {
+        console.error("Erro: elemento splash-screen não encontrado!");
+    }
+}
+
+</script>
+
+<!-- Garante que o navegador entenda o tamanho real da tela do celular -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<!-- Adicione o 'style' com word-break para o texto não vazar da tela -->
+<h1 style="word-wrap: break-word; overflow-wrap: break-word; font-size: clamp(1.2rem, 5vw, 2.5rem);"></h1>
+
+
+
+</body>
+</html>

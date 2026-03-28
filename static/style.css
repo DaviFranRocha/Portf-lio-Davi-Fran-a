@@ -1,0 +1,458 @@
+:root {
+    --primary: #00ff88;
+    --dark: #121212;
+    --card-bg: #1e1e1e;
+    --text: #ffffff;
+}
+
+body {
+    background-color: var(--dark);
+    color: var(--text);
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    text-align: center;
+}
+
+header {
+    padding: 1px 10px; 
+    background: #000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--primary);
+    height: 40px; 
+}
+
+/* Ajuste opcional para o texto dentro da barra não ficar apertado */
+.logo, header nav p {
+    margin: 0;
+    font-size: 0.9rem; /* Diminui um pouco a letra para caber na barra fina */
+}
+
+.container {
+    max-width: 900px;
+    margin: -50px auto 50px;
+    padding: 20px;
+}
+
+.card {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    text-align: left;
+}
+
+h2 { color: var(--primary); }
+
+.skills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.skill {
+    background: #2a2a2a;
+    padding: 10px;
+    border-radius: 8px;
+    border-left: 3px solid var(--primary);
+}
+
+footer {
+    padding: 40px;
+    background: #000;
+}
+
+/* Estilização do Botão de Cursos */
+.actions {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.btn-cursos {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: transparent;
+    color: var(--primary); /* Usa o verde #00ff88 definido no seu :root */
+    text-decoration: none;
+    font-weight: bold;
+    border: 2px solid var(--primary);
+    border-radius: 30px;
+    transition: all 0.3s ease;
+    font-family: sans-serif;
+}
+
+.btn-cursos i {
+    margin-right: 8px;
+}
+
+#hero {
+    padding: 100px 20px;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97');
+    background-size: cover;
+    display: flex; /* Adicionado para alinhar verticalmente */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.actions {
+    margin-top: 25px; /* Espaço entre a localização e o botão */
+}
+
+.btn-cursos {
+    
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: transparent;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: bold;
+    border: 2px solid var(--primary);
+    border-radius: 30px;
+    transition: all 0.3s ease;
+}
+
+.btn-cursos:hover {
+    background-color: var(--primary);
+    color: var(--dark);
+    box-shadow: 0 0 20px rgba(0, 255, 21, 0.6);
+}
+
+.foto-perfil {
+    width: 150px; /* Define o tamanho (largura) da foto */
+    height: 150px; /* Define a altura para manter o quadrado */
+    border-radius: 50%; /* O segredo para deixar a foto redonda! */
+    object-fit: cover; /* Garante que a foto não fique esticada, cortando o excesso */
+    border: 3px solid var(--primary); /* Adiciona uma borda na cor verde do site */
+    box-shadow: 0 0 15px rgba(0, 255, 136, 0.5); /* Efeito de brilho neon */
+    margin-bottom: 20px; /* Dá um espaço entre a foto e o seu nome */
+}
+
+/* Estilo básico para a foto de perfil */
+.foto-perfil {
+    width: 160px; /* Tamanho da foto */
+    height: 160px;
+    border-radius: 50%; /* Deixa redonda */
+    object-fit: cover; /* Não deixa a imagem esticada */
+    border: 3px solid #00ff88; /* Borda verde neon */
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.5); /* Brilho em volta */
+    margin-bottom: 20px; /* Espaço entre a foto e o seu nome */
+}
+
+/* Garante que o hero alinhe tudo um embaixo do outro no centro */
+#hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between; /* Mantém logo na esquerda, info na direita e o que sobrar no meio */
+    align-items: center;
+    padding: 5px 20px;
+    background: #000;
+    border-bottom: 2px solid var(--primary);
+    height: 50px; /* Ajustamos a altura para caber o botão */
+}
+
+/* Container para alinhar os botões */
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px; /* Espaço entre os botões */
+    margin-top: 20px;
+}
+
+/* Container dos botões para ficarem lado a lado */
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 20px; /* Espaço entre os dois botões */
+    margin-top: 25px;
+}
+
+header {
+    position: relative; /* Necessário para o botão se alinhar por ele */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    background: #000;
+    height: 60px; /* Altura ideal para o botão respirar */
+    border-bottom: 2px solid var(--primary);
+}
+
+.btn-instagram {
+    /* CENTRALIZAÇÃO MATEMÁTICA */
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%); /* Move 50% para a esquerda e para cima */
+    
+    /* SEU ESTILO MANTIDO */
+    display: inline-block;
+    padding: 8px 20px; /* Reduzi um pouco para caber na barra */
+    background-color: transparent;
+    color: #30e174;
+    text-decoration: none;
+    font-weight: bold;
+    border: 2px solid #30e174;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+    font-family: sans-serif;
+    z-index: 10; /* Garante que fique por cima de tudo */
+}
+
+/* Ajuste do Hover para não perder a centralização */
+.btn-instagram:hover {
+    background: linear-gradient(45deg, #f09433, #e31683, #bc1888);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 0 20px rgba(225, 48, 108, 0.5);
+    transform: translate(-50%, -50%) scale(1.05); /* Mantém o centro e aumenta */
+}
+
+/* TELA DE ENTRADA - ADICIONAR AO FINAL DO CSS */
+#splash-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: #000; /* Fundo preto total */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; /* Fica por cima de tudo */
+    transition: opacity 0.5s ease;
+}
+
+.btn-splash {
+    background-color: transparent;
+    color: #00ff88; /* Seu verde neon */
+    border: 3px solid #00ff88;
+    padding: 20px 40px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+}
+
+
+.btn-splash:hover {
+    background-color: #00ff88;
+    color: #000;
+    box-shadow: 0 0 40px rgba(0, 255, 136, 0.8);
+    transform: scale(1.05);
+}
+
+/* --- NOVA REGRA PARA A FOTO DE PERFIL --- */
+.foto-entrada {
+    /* 1. MANTÉM O ESTILO (Redonda, Brilho, Tamanho) */
+    width: 300px;
+    height: 300px;
+    border-radius: 50%; /* O segredo para ficar redonda */
+    object-fit: cover; /* Não deixa a imagem esticada */
+    border: 3px solid #00ff88; /* Verde neon */
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.5); /* Efeito de brilho */
+    
+    /* 2. ATIVA O POSICIONAMENTO LIVRE (O PULO DO GATO) */
+    position: absolute; /* Tira ela do fluxo normal e deixa flutuar */
+    
+    /* 3. DEFINE A POSIÇÃO EXATA (Altere esses números!) */
+    top: 22%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Centraliza o centro da foto no meio */
+}
+
+/* BARRA DE MÚSICA PEQUENA NO TOPO DIREITO */
+#audio-bar {
+    position: fixed;
+    top: 75px; /* Distância do topo */
+    right: 20px; /* Distância da direita */
+    background: rgba(0, 0, 0, 0.9); /* Fundo bem escuro */
+    border: 1px solid var(--primary); /* Sua borda verde neon */
+    border-radius: 50px; /* Formato de pílula */
+    display: flex;
+    align-items: center;
+    padding: 5px 15px;
+    gap: 10px;
+    z-index: 10001; /* Fica na frente de tudo */
+    transition: all 0.5s ease;
+    height: 40px; /* Altura fixa para não sumir */
+}
+
+/* Classes para esconder e mostrar */
+.hidden-audio {
+    transform: translateX(150%); /* Joga para fora da tela na direita */
+    opacity: 0;
+}
+
+.show-audio {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+/* Deixa o ícone de mute menor */
+#mute-btn {
+    background: none;
+    border: none;
+    color: var(--primary);
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+}
+
+/* Deixa a barrinha de volume bem fina e pequena */
+#volume-control {
+    width: 70px; /* Largura reduzida */
+    cursor: pointer;
+    accent-color: var(--primary);
+    height: 3px;
+}
+
+.btn-voltar-discreto {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 15px 30px; /* Tamanho menor e elegante */
+    background-color: transparent;
+    color: var(--primary);
+    border: 1px solid var(--primary); /* Borda mais fina */
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+    width: fit-content; /* O segredo para não virar uma barra larga */
+}
+
+.btn-voltar-discreto:hover {
+    background-color: var(--primary);
+    color: #000;
+    box-shadow: 0 0 10px var(--primary);
+}
+
+
+
+.btn-voltar {
+     width: 100%;
+    height: 50px;
+    background: rgba(0, 255, 136, 0.1);
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-voltar:hover {
+    background: var(--primary);
+    color: #000;
+    box-shadow: 0 0 15px var(--primary);
+}
+
+#play-pause-btn {
+    background: none;
+    border: none;
+    color: var(--primary);
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    transition: transform 0.2s;
+}
+
+#play-pause-btn:hover {
+    transform: scale(1.2);
+}
+
+#audio-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px; /* Dá um espaço entre o Play, o Mute e a Barra */
+    padding: 5px 15px;
+}
+
+#play-pause-btn, #mute-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px; /* Garante que os botões tenham o mesmo tamanho */
+}
+
+/* AJUSTES EXCLUSIVOS PARA CELULAR */
+@media (max-width: 768px) {
+    /* 1. Impede o corte lateral da página */
+    body, html {
+        overflow-x: hidden;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* 2. Ajusta a foto da Splash (que costuma cortar no celular) */
+    .foto-entrada {
+        width: 180px !important; 
+        height: 180px !important;
+        top: 22% !important; /* Sobe um pouco a foto para caber os botões embaixo */
+    }
+
+    /* 3. Ajusta os Cards (Formação e Tecnologias) */
+    .container {
+        width: 95% !important;
+        margin: 20px auto !important;
+        padding: 10px !important;
+    }
+
+    .card {
+        padding: 20px !important;
+        width: 100% !important;
+    }
+
+    /* 4. Corrige as Skills (estavam em 2 colunas e cortavam o texto) */
+    .skills {
+        grid-template-columns: 1fr !important; /* Vira 1 coluna só no celular */
+        gap: 10px;
+    }
+
+    /* 5. Ajusta o Header e o botão do Instagram */
+    header {
+        height: auto !important;
+        flex-direction: column;
+        padding: 15px !important;
+        gap: 10px;
+    }
+
+    .btn-instagram {
+        position: static !important; /* Tira do meio e coloca no fluxo normal */
+        transform: none !important;
+        margin: 5px 0;
+    }
+
+    /* 6. Ajusta o tamanho das letras para não quebrar o layout */
+    h1 { font-size: 1.4rem !important; }
+    #splash-text { font-size: 1.1rem; padding: 0 15px; }
+    .header-info { font-size: 0.75rem; }
+    
+    /* 7. Ajusta a barra de volume no celular */
+    #audio-bar {
+        top: auto;
+        bottom: 80px; /* Joga para baixo para não tampar o conteúdo */
+        right: 10px;
+        scale: 0.9;
+    }
+}
+
